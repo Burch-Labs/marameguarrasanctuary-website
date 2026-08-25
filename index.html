@@ -3,47 +3,632 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mara Meguarra Sanctuary - Luxury Safari Lodge</title>
+<title>Mara Meguarra Sanctuary - Ultra-Luxury Safari Lodge in Kenya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Georgia', serif; line-height: 1.6; color: #333; }
-header { background: linear-gradient(135deg, #1a3a2a, #2d5a45); color: white; padding: 2rem; }
-.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-nav { display: flex; justify-content: space-between; align-items: center; }
-nav a { color: white; text-decoration: none; margin: 0 1.5rem; }
-.logo-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; transition: opacity 0.3s ease; }
-.logo-link:hover { opacity: 0.8; }
-.logo { width: 50px; height: 50px; }
-.hero { position: relative; color: white; padding: 8rem 2rem; text-align: center; min-height: 600px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
-.hero video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
-.hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: -1; }
-.hero h1 { font-size: 3rem; margin: 1rem 0; position: relative; z-index: 1; }
-.hero p { font-size: 1.2rem; margin: 1rem 0 2rem; position: relative; z-index: 1; }
-.btn { display: inline-block; padding: 1rem 2rem; background: #d4a574; color: #1a3a2a; text-decoration: none; border-radius: 5px; font-weight: bold; margin: 0.5rem; transition: all 0.3s ease; }
-.btn:hover { background: #c49460; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-.btn-secondary { background: rgba(255,255,255,0.2); color: white; border: 2px solid white; }
-.btn-secondary:hover { background: rgba(255,255,255,0.3); }
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; padding: 4rem 0; }
-.feature { background: #f8f8f8; padding: 2rem; border-radius: 8px; }
-.feature h3 { color: #1a3a2a; margin: 1rem 0; }
-.section { padding: 4rem 0; }
-.section h2 { color: #1a3a2a; font-size: 2rem; margin-bottom: 2rem; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0; }
-.gallery-item { position: relative; border-radius: 8px; overflow: hidden; height: 250px; }
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
-.gallery-item:hover img { transform: scale(1.05); }
-.gallery-item video { width: 100%; height: 100%; object-fit: cover; }
-footer { background: #1a3a2a; color: white; padding: 3rem; text-align: center; }
-footer a { color: #d4a574; text-decoration: none; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-dark: #0f0e0c;
+  --oxblood: #7A1E12;
+  --oxblood-light: #a62e1f;
+  --amber: #E0A034;
+  --cream: #f5f3f0;
+  --gold-gradient: linear-gradient(135deg, #d4a574, #e0a034);
+  --dark-gradient: linear-gradient(135deg, #1a1a18, #2d2d2a);
+  --accent-gradient: linear-gradient(135deg, #7A1E12, #a62e1f);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ===== HEADER & NAVIGATION ===== */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(15, 14, 12, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem 2rem;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(224, 160, 52, 0.1);
+  transition: all 0.3s ease;
+}
+
+header.scrolled {
+  padding: 1rem 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.logo-link:hover {
+  transform: translateY(-2px);
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  filter: drop-shadow(0 2px 8px rgba(224, 160, 52, 0.3));
+}
+
+.logo-link h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 1px;
+}
+
+nav > div {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--amber);
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--amber);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  margin-top: 70px;
+  overflow: hidden;
+}
+
+.hero video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(15, 14, 12, 0.5) 0%, rgba(122, 30, 18, 0.3) 50%, rgba(224, 160, 52, 0.2) 100%);
+  z-index: -1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-weight: 300;
+  margin-bottom: 3rem;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  color: #f0f0f0;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  filter: brightness(1.2);
+  transition: left 0.4s ease;
+  z-index: -1;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: var(--gold-gradient);
+  color: var(--primary-dark);
+  box-shadow: 0 8px 20px rgba(224, 160, 52, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(224, 160, 52, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1.5px solid rgba(224, 160, 52, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: rgba(224, 160, 52, 0.2);
+  border-color: var(--amber);
+  transform: translateY(-3px);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  padding: 6rem 0;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--gold-gradient);
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 600px;
+  margin-bottom: 3rem;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* ===== FEATURES GRID ===== */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 3rem 0;
+}
+
+.feature-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  border-left: 4px solid var(--amber);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -50px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(224, 160, 52, 0.1) 0%, transparent 70%);
+  transition: all 0.4s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 35px rgba(122, 30, 18, 0.15);
+}
+
+.feature-card:hover::before {
+  right: -20px;
+}
+
+.feature-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--oxblood);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.feature-card p {
+  color: #666;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* ===== AMENITIES ===== */
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.amenity-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.amenity-item:hover {
+  background: linear-gradient(135deg, rgba(224, 160, 52, 0.05) 0%, rgba(122, 30, 18, 0.05) 100%);
+  border-color: var(--amber);
+}
+
+.amenity-item span {
+  font-size: 1.8rem;
+}
+
+.amenity-item p {
+  font-weight: 500;
+  color: #333;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 350px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(122, 30, 18, 0.3) 0%, rgba(224, 160, 52, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+.gallery-item video,
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover video,
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/* ===== SECTION SPACING ===== */
+#about {
+  background: linear-gradient(180deg, var(--cream) 0%, white 100%);
+  padding: 6rem 0;
+}
+
+#amenities {
+  background: white;
+}
+
+#experiences {
+  background: linear-gradient(180deg, white 0%, var(--cream) 100%);
+}
+
+#documents {
+  background: white;
+}
+
+#contact {
+  background: var(--dark-gradient);
+  color: white;
+  padding: 6rem 0;
+}
+
+#contact .section-title {
+  color: white;
+}
+
+#contact .section-title::after {
+  background: var(--gold-gradient);
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3rem;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.contact-item {
+  padding: 2rem;
+  border: 1px solid rgba(224, 160, 52, 0.2);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+  background: rgba(224, 160, 52, 0.1);
+  border-color: var(--amber);
+  transform: translateY(-5px);
+}
+
+.contact-item strong {
+  color: var(--amber);
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.contact-item a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+  color: var(--amber);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--primary-dark);
+  color: #999;
+  padding: 3rem 0 2rem;
+  border-top: 1px solid rgba(224, 160, 52, 0.1);
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--amber);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: #f0d87f;
+}
+
+footer p {
+  margin: 0.5rem 0;
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  nav > div {
+    gap: 1.5rem;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+  }
+
+  .hero {
+    margin-top: 60px;
+  }
+
+  .hero h1 {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .features {
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 1rem 1.5rem;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  nav > div {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  nav a {
+    text-align: center;
+  }
+
+  .logo-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero {
+    margin-top: 80px;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .amenities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item {
+    height: 250px;
+  }
+}
 </style>
 </head>
 <body>
-<header>
+<header id="header">
 <div class="container">
 <nav>
 <a href="#home" class="logo-link">
 <img src="logo.svg" alt="Mara Meguarra Sanctuary Logo" class="logo" />
-<h2>Mara Meguarra Sanctuary</h2>
+<h2>Mara Meguarra</h2>
 </a>
 <div>
 <a href="#home">Home</a>
@@ -57,76 +642,121 @@ footer a { color: #d4a574; text-decoration: none; }
 </div>
 </header>
 
-<section class="hero">
-<video autoplay muted loop playsinline>
+<section class="hero" id="home">
+<video autoplay muted loop playsinline preload="metadata">
 <source src="videos/waterfall-hero.mp4" type="video/mp4">
 </video>
+<div class="hero-content">
 <h1>Mara Meguarra Sanctuary</h1>
-<p>Ultra-Luxury Safari Lodge in the Heart of Maasai Mara, Kenya</p>
-<button class="btn" onclick="window.location.href='#contact'">Book Now</button>
+<p class="hero-subtitle">Ultra-Luxury Safari Lodge in the Heart of Maasai Mara</p>
+<div class="hero-cta">
+<button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Reserve Now</button>
 <a href="https://dulcet-tarsier-90a825.netlify.app/" class="btn btn-secondary">Agent Portal</a>
+</div>
+</div>
 </section>
 
 <div class="container">
 <section class="section" id="about">
-<h2>Experience Luxury Safari</h2>
-<p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">
-The pinnacle of safari luxury in Kenya's greatest wildlife destination. Exclusive accommodations, expert guides, and world-class service.
-</p>
+<h2 class="section-title">Experience Unparalleled Luxury</h2>
+<p class="section-subtitle">Where African wilderness meets world-class hospitality. Exclusive accommodations, expert guides, and personalized service create an unforgettable safari experience.</p>
+
 <div class="features">
-<div class="feature">
-<h3>Exclusive Location</h3>
-<p>Heart of Maasai Mara with unparalleled access to Africa's greatest wildlife.</p>
+<div class="feature-card fade-in">
+<h3>🌍 Exclusive Location</h3>
+<p>Heart of Maasai Mara with privileged access to Africa's greatest wildlife concentrations and most dramatic natural landscapes.</p>
 </div>
-<div class="feature">
-<h3>Private Game Drives</h3>
-<p>Expert guides, custom safari vehicles, daily game drives from dawn to dusk.</p>
+
+<div class="feature-card fade-in">
+<h3>🚙 Private Game Drives</h3>
+<p>Expert guides, custom safari vehicles, and daily drives from dawn to dusk with exclusive territory access.</p>
 </div>
-<div class="feature">
-<h3>Personal Butler Service</h3>
-<p>Dedicated butler ensuring every need is met with precision and elegance.</p>
+
+<div class="feature-card fade-in">
+<h3>👔 Personal Butler Service</h3>
+<p>Dedicated butler service ensuring every moment is attended to with precision, elegance, and African warmth.</p>
 </div>
-<div class="feature">
-<h3>Gourmet Dining</h3>
-<p>World-class chef preparing international and authentic African cuisine.</p>
+
+<div class="feature-card fade-in">
+<h3>🍽️ Gourmet Dining</h3>
+<p>World-class Michelin-trained chef preparing international cuisine and authentic African specialties daily.</p>
 </div>
-<div class="feature">
-<h3>Luxury Accommodation</h3>
-<p>5-star suites with panoramic views, premium amenities, and African elegance.</p>
+
+<div class="feature-card fade-in">
+<h3>🏠 Luxury Accommodation</h3>
+<p>5-star suites with panoramic vistas, premium amenities, authentic African design, and modern comforts.</p>
 </div>
-<div class="feature">
-<h3>Connectivity</h3>
-<p>High-speed WiFi and mobile connectivity throughout the lodge.</p>
+
+<div class="feature-card fade-in">
+<h3>📡 Seamless Connectivity</h3>
+<p>High-speed WiFi and mobile connectivity throughout, keeping you connected while embracing the wild.</p>
 </div>
 </div>
 </section>
 
 <section class="section" id="amenities">
-<h2>Premium Amenities</h2>
-<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
-<p>✓ Full Board Accommodation</p>
-<p>✓ Daily Game Drives</p>
-<p>✓ Private Butler Service</p>
-<p>✓ Gourmet Dining</p>
-<p>✓ Spa & Wellness</p>
-<p>✓ Guided Nature Walks</p>
-<p>✓ Premium Bar Service</p>
-<p>✓ Photography Support</p>
-<p>✓ Airport Transfers</p>
-<p>✓ WiFi & Connectivity</p>
-<p>✓ Laundry Service</p>
-<p>✓ Exclusive Use Available</p>
+<h2 class="section-title">Premium Amenities</h2>
+<p class="section-subtitle">Every detail curated for your comfort and enjoyment.</p>
+
+<div class="amenities-grid">
+<div class="amenity-item">
+<span>🏨</span>
+<p>Full Board Accommodation</p>
+</div>
+<div class="amenity-item">
+<span>🚙</span>
+<p>Daily Game Drives</p>
+</div>
+<div class="amenity-item">
+<span>👔</span>
+<p>Private Butler Service</p>
+</div>
+<div class="amenity-item">
+<span>🍽️</span>
+<p>Gourmet Dining</p>
+</div>
+<div class="amenity-item">
+<span>💆</span>
+<p>Spa & Wellness</p>
+</div>
+<div class="amenity-item">
+<span>🥾</span>
+<p>Guided Nature Walks</p>
+</div>
+<div class="amenity-item">
+<span>🍹</span>
+<p>Premium Bar Service</p>
+</div>
+<div class="amenity-item">
+<span>📷</span>
+<p>Photography Support</p>
+</div>
+<div class="amenity-item">
+<span>✈️</span>
+<p>Airport Transfers</p>
+</div>
+<div class="amenity-item">
+<span>📡</span>
+<p>WiFi & Connectivity</p>
+</div>
+<div class="amenity-item">
+<span>👗</span>
+<p>Laundry Service</p>
+</div>
+<div class="amenity-item">
+<span>🏘️</span>
+<p>Exclusive Use Available</p>
+</div>
 </div>
 </section>
 
 <section class="section" id="experiences">
-<h2>Culinary Excellence</h2>
-<p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">
-Experience world-class dining in an exclusive setting overlooking the Mara.
-</p>
+<h2 class="section-title">Culinary Excellence</h2>
+<p class="section-subtitle">Delight your palate with world-class cuisine in an exclusive setting overlooking the Mara.</p>
+
 <div class="gallery">
 <div class="gallery-item">
-<video controls style="width:100%; height:100%; object-fit:cover;">
+<video controls>
 <source src="videos/restaurant-hero.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
@@ -135,29 +765,78 @@ Your browser does not support the video tag.
 </section>
 
 <section class="section" id="documents">
-<h2>Agent Resources</h2>
-<div style="text-align: center;">
-<p style="margin: 1.5rem 0; font-size: 1.1rem;">Download our comprehensive agent contract and partnership terms.</p>
-<a href="documents/agent-contract (2).pdf" class="btn" download>Download Agent Contract</a>
+<h2 class="section-title">Travel Partner Resources</h2>
+<p class="section-subtitle">Everything you need to partner with us and grow your business.</p>
+
+<div style="text-align: center; margin-top: 3rem;">
+<a href="documents/agent-contract (2).pdf" class="btn btn-primary" download>Download Agent Partnership Agreement</a>
 </div>
 </section>
+</div>
 
 <section class="section" id="contact">
-<h2>Contact Us</h2>
-<div style="text-align: center;">
-<p style="margin: 1.5rem 0;"><strong>Email:</strong> <a href="mailto:sales@marameguarrasanctuary.com">sales@marameguarrasanctuary.com</a></p>
-<p style="margin: 1rem 0;"><strong>Phone:</strong> <a href="https://www.marameguarrasanctuary.com/#hero">+254 142 295 870</a></p>
-<p style="margin: 1rem 0;"><strong>Location:</strong> Maasai Mara, Kenya</p>
-<a href="https://dulcet-tarsier-90a825.netlify.app/" class="btn">Partner With Us</a>
+<div class="container">
+<h2 class="section-title">Let's Create Your Perfect Safari</h2>
+<p class="section-subtitle">Reach out to begin your journey to Africa's finest safari experience.</p>
+
+<div class="contact-content">
+<div class="contact-item">
+<strong>Email</strong>
+<a href="mailto:sales@marameguarrasanctuary.com">sales@marameguarrasanctuary.com</a>
+</div>
+<div class="contact-item">
+<strong>Phone</strong>
+<a href="tel:+254142295870">+254 142 295 870</a>
+</div>
+<div class="contact-item">
+<strong>Location</strong>
+<p>Maasai Mara, Kenya</p>
+</div>
+</div>
+
+<div style="text-align: center; margin-top: 3rem;">
+<a href="https://dulcet-tarsier-90a825.netlify.app/" class="btn btn-primary">Become a Partner</a>
+</div>
 </div>
 </section>
-</div>
 
 <footer>
 <div class="container">
-<p style="margin: 1rem 0;">Built with luxury in mind. <a href="https://dulcet-tarsier-90a825.netlify.app/">Burch Agent Portal</a> for travel partners.</p>
-<p>© 2026 Mara Meguarra Sanctuary. All rights reserved. | Powered by Burch</p>
+<p style="text-align: center; margin-bottom: 1rem;">Mara Meguarra Sanctuary — Where Africa's Wilderness Meets World-Class Luxury</p>
+<p style="text-align: center; margin-bottom: 1rem;"><a href="https://dulcet-tarsier-90a825.netlify.app/">Agent Portal</a> | <a href="mailto:sales@marameguarrasanctuary.com">Contact Sales</a></p>
+<p style="text-align: center;">© 2026 Mara Meguarra Sanctuary. All rights reserved. | Powered by <a href="#">Burch</a></p>
 </div>
 </footer>
+
+<script>
+// Smooth header background on scroll
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('header');
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+// Fade-in animation on scroll
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationDelay = '0.1s';
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(el => {
+  observer.observe(el);
+});
+</script>
 </body>
 </html>
